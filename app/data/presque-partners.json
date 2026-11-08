@@ -74,6 +74,12 @@
       "logo": "presque/logos/partenaire_ludesco.jpg",
       "description": "Nous doutons très fortement que nous soyons ceux qui vous apprennent l'existence de Ludesco. Ils nous louent une partie de leur collection de jeux pour l'événement, et nous les remercions pour cela",
       "website": "https://ludesco.ch"
+    },
+    {
+      "name": "Benevolus",
+      "logo": "presque/logos/partenaire_benevolus.jpg",
+      "description": "Une app qui permet de faciliter la gestion des bénévoles pendant les événements.",
+      "website": "https://app.benevolus.ch/"
     }
   ]
 }
