@@ -104,8 +104,15 @@ describe('getCapacityBadge', () => {
     })
   })
 
-  it('full or queued → error waitlist badge', () => {
+  it('full with an empty queue → error badge without waitlist mention', () => {
     expect(getCapacityBadge(capacity({ max: 5, confirmed: 5 }))).toEqual({
+      label: 'Complet',
+      color: 'error',
+    })
+  })
+
+  it('full or queued with people waiting → error waitlist badge', () => {
+    expect(getCapacityBadge(capacity({ max: 5, confirmed: 5, waitlisted: 2 }))).toEqual({
       label: 'Complet — liste d\'attente',
       color: 'error',
     })

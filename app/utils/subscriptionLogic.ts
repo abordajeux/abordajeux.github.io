@@ -58,7 +58,10 @@ export function getCapacityBadge(capacity: ActivityCapacity | undefined): Capaci
   }
   const available = getAvailable(capacity)
   if (isAtCapacity(capacity)) {
-    return { label: 'Complet — liste d\'attente', color: 'error' }
+    if (capacity.waitlisted > 0) {
+      return { label: 'Complet — liste d\'attente', color: 'error' }
+    }
+    return { label: 'Complet', color: 'error' }
   }
   if (available <= Math.ceil(capacity.max / 4)) {
     return { label: `Presque complet — ${placesLabel(available)}`, color: 'warning' }
