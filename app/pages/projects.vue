@@ -40,14 +40,14 @@
   <UPageCard
     id="presque"
     class="w-full max-w-md flex-1"
-    title="Quelque chose se prépare..."
-    description="L'équipage mijote un plan qui aboutira en Novembre... Et on vous en parle maintenant."
+    title="Les presque 24h du jeu 2026"
+    description="L'équipage a mijoté un plan qui a abouti en Novembre..."
     icon="i-lucide-skull"
     to="/presque"
   >
     <div class="relative">
       <img :src="resolveImage('presque/affiche_presque_no_sponsor.jpeg')" class="max-h-100 w-auto opacity-80">
-      <UBadge color="success" variant="solid" class="absolute top-2 right-2">NOVEMBRE 2026</UBadge>
+      <UBadge color="neutral" variant="solid" class="absolute top-2 right-2">Déjà Fini</UBadge>
     </div>
   </UPageCard>
 </div>

@@ -8,7 +8,7 @@ export const usePirateStore = defineStore('application', () => {
     const standardNavigation = [
         { label: 'Accueil', to: '/', icon: 'i-lucide-house' },
         { label: 'Événements', to: '/events', icon: 'i-lucide-calendar-days' },
-        { label: 'Presques 24h du Jeu', to: '/presque', icon: 'i-lucide-hourglass' },
+        // { label: 'Presques 24h du Jeu', to: '/presque', icon: 'i-lucide-hourglass' },
         { label: 'Nos Projets', to: '/projects', icon: 'i-lucide-sailboat' },
         { label: 'Nos jeux', to: '/games', icon: 'i-lucide-chess-queen' },
         { label: 'Coin des artistes', to: '/credits', icon: 'i-lucide-brush' },
