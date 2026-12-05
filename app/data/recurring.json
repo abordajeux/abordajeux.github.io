@@ -148,6 +148,31 @@
         "Êtres vivants": 0,
         "Les autres": 0
       }
+    },
+    {
+      "id": "samedi-mahjong",
+      "title": "Soirée Mahjong",
+      "rrule": "FREQ=MONTHLY;BYDAY=2SA;DTSTART=20261001T120000Z",
+      "hours": ["18:00", "23:00"],
+      "isPublic": true,
+      "location": "Rue de la gare 4, 2034 Peseux",
+      "coordinates": "2557931.93, 1203977.98",
+      "image_path": "samedi_mahjong.jpg",
+      "pre_img_description": [
+        "Vous souhaitez découvrir le Mahjong, et ne savez pas par où commencer ?",
+        "Vous aimez le Mahjong et vous aimeriez trouver quelques joueurs et joueuses dans la région ?",
+        "Vous n'êtes pas plus intéressé.es que ça mais vous n'avez rien de mieux à faire un samedi soir ?",
+        "Dans tous les cas, nous sommes très heureux et heureuses de vous accueillir chaque deuxième samedi du mois."
+      ],
+      "post_img_description": [
+        "Aucune connaissance des règles n'est requise. La soirée est là autant pour les novices que pour les joueurs confirmés."
+      ],
+      "signup_form": true,
+      "prices": {
+        "Non-membres, première visite": 0,
+        "Non-membres, visites ultérieures": 20,
+        "Membres": 0
+      }
     }
   ]
 }
