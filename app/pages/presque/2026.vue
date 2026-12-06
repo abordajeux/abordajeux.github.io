@@ -28,7 +28,7 @@ const interviews = loadPresquePress()
 
     <img :src="resolveImage('presque/affiche_presque_no_sponsor.jpeg')" alt="" class="max-h-100 w-auto rounded my-4">
 
-    <section v-if="interviews.length > 0" id="revue-de-presse" class="w-full max-w-2xl">
+    <section  v-if="interviews.length > 0" id="interviews" class="w-full max-w-2xl">
       <h2 class="text-2xl font-bold text-primary flex items-center justify-center gap-2 mb-3">
         <UIcon name="i-lucide-newspaper" />
         Revue de presse
@@ -41,7 +41,7 @@ const interviews = loadPresquePress()
         Cliquer sur une vidéo ouvrira un nouvel onglet avec la vidéo.
       </div>
 
-      <div id="interviews" class="grid grid-cols-2 sm:grid-cols-4 gap-4" >
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" >
         <VideoLinkCard
           v-for="video in interviews"
           :key="`${video.kind}-${video.id}`"
@@ -50,7 +50,7 @@ const interviews = loadPresquePress()
       </div>
     </section>
 
-    <UButton to="/presque/partenaires" icon="i-lucide-hand-heart" color="secondary" variant="outline" class="mt-8">
+    <UButton id="partenaires" to="/presque/partenaires" icon="i-lucide-hand-heart" color="secondary" variant="outline" class="mt-8">
       Voir les partenaires de l'évènement.
     </UButton>
   </div>
