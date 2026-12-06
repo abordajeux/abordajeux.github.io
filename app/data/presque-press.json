@@ -1,0 +1,45 @@
+[
+  {
+    "kind": "youtube-short",
+    "id": "interview-1",
+    "title": "Interview MTG Neuchâtel",
+    "url": "https://youtube.com/shorts/xNlCzQ3THic",
+    "thumbnail": "presque/press/interview_mtg_neuch.jpg",
+    "links":[{
+      "icon": "i-simple-icons-whatsapp",
+      "title": "rejoindre la communauté whatsapp de MTG Neuchâtel",
+      "url": "https://chat.whatsapp.com/E2ao0Y5jUiI2Sw71m908V9"
+    },
+  {
+      "icon": "i-simple-icons-facebook",
+      "title": "rejoindre le groupe facebook de MTG Neuchâtel",
+      "url": "https://www.facebook.com/groups/224777171018730"
+    }]
+  },
+  {
+    "kind": "youtube-short",
+    "id": "interview-2",
+    "title": "Interview Garage du wargame",
+    "url": "https://youtube.com/shorts/IVYrfc_WBSM",
+    "thumbnail": "presque/press/interview_garage.jpg",
+    "links":[{
+      "icon": "i-simple-icons-whatsapp",
+      "title": "rejoindre la communauté whatsapp du Garage du wargame",
+      "url": "https://chat.whatsapp.com/HmLAujTx4MN3yB1lElPaPN"
+    }]
+  },
+  {
+    "kind": "youtube-short",
+    "id": "interview-3",
+    "title": "Interview d'un bénévole",
+    "url": "https://youtube.com/shorts/W7ehHbga9RE",
+    "thumbnail": "presque/press/interview_benevole.jpg"
+  },
+  {
+    "kind": "youtube-short",
+    "id": "interview-4",
+    "title": "Interview d'une visiteuse",
+    "url": "https://youtube.com/shorts/DDp7Q871SLM",
+    "thumbnail": "presque/press/interview_visiteuse.jpg"
+  }
+]

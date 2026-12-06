@@ -15,15 +15,17 @@ export const usePirateStore = defineStore('application', () => {
         { label: 'Informations et Contact', to: '/info', icon: 'i-lucide-info' },
     ]
 
-    const presqueNavigation = [
-        { label: 'Accueil', to: '/', icon: 'i-lucide-house' },
-        { label: 'L\'Événement en Bref', to: '/presque', icon: 'i-lucide-presentation' },
-        { label: 'Le Programme', to: '/presque/programme', icon: 'i-lucide-calendar-check-2' },
-        { label: 'Nous aider', to: '/presque/nous-aider', icon: 'i-lucide-heart-handshake' },
-        { label: 'Se Restaurer', to:'/presque/menu', icon: 'i-lucide-utensils-crossed'},
-        { label: 'Nos Partenaires', to:'/presque/partenaires', icon: 'i-lucide-hand-heart'},
-        { label: 'Nous contacter', to: '/info', icon: 'i-lucide-info' },
-    ]
+    // Navigation of a live presque edition, kept as a base for the next one.
+    // To bring it back: uncomment it, and use it in changeProject('presque').
+    // const presqueNavigation = [
+    //     { label: 'Accueil', to: '/', icon: 'i-lucide-house' },
+    //     { label: 'L\'Événement en Bref', to: '/presque', icon: 'i-lucide-presentation' },
+    //     { label: 'Le Programme', to: '/presque/programme', icon: 'i-lucide-calendar-check-2' },
+    //     { label: 'Nous aider', to: '/presque/nous-aider', icon: 'i-lucide-heart-handshake' },
+    //     { label: 'Se Restaurer', to:'/presque/menu', icon: 'i-lucide-utensils-crossed'},
+    //     { label: 'Nos Partenaires', to:'/presque/partenaires', icon: 'i-lucide-hand-heart'},
+    //     { label: 'Nous contacter', to: '/info', icon: 'i-lucide-info' },
+    // ]
 
     function buildNifffNav() {
         const items = [
@@ -57,8 +59,9 @@ export const usePirateStore = defineStore('application', () => {
             return
         }
         if (newProject === 'presque') {
+            // The 2026 edition is archived: the event theme stays, the navigation is the standard one.
             currentProject.value = 'presque'
-            navigationButtons.value = presqueNavigation
+            navigationButtons.value = standardNavigation
             return
         }
         currentProject.value = null

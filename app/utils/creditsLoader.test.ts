@@ -60,6 +60,38 @@ describe('parseVideos', () => {
   it('rejects an unknown kind', () => {
     expect(() => parseVideos([{ kind: 'vimeo', id: 'x', title: 't' }])).toThrow()
   })
+
+  it('parses a youtube short with a direct link', () => {
+    const videos = parseVideos([
+      { kind: 'youtube-short', id: 'abc123', title: 'Interview', url: 'https://www.perdu.com/' },
+    ])
+    expect(videos[0]).toMatchObject({ kind: 'youtube-short', id: 'abc123', url: 'https://www.perdu.com/' })
+  })
+
+  it('keeps url and links undefined when absent', () => {
+    const videos = parseVideos([{ kind: 'youtube', id: 'abc123', title: 'Long' }])
+    expect(videos[0]!.url).toBeUndefined()
+    expect(videos[0]!.links).toBeUndefined()
+  })
+
+  it('rejects a url without a scheme', () => {
+    expect(() => parseVideos([{ kind: 'youtube-short', id: 'x', title: 't', url: 'www.perdu.com' }])).toThrow()
+  })
+
+  it('parses the link buttons of a video', () => {
+    const link = { icon: 'i-simple-icons-whatsapp', title: 'Rejoindre le groupe', url: 'https://chat.whatsapp.com/abc123' }
+    const videos = parseVideos([{ kind: 'youtube-short', id: 'abc123', title: 'Interview', links: [link] }])
+    expect(videos[0]!.links).toEqual([link])
+  })
+
+  it('rejects a link button without a full URL', () => {
+    expect(() => parseVideos([{
+      kind: 'youtube-short',
+      id: 'x',
+      title: 't',
+      links: [{ icon: 'i-simple-icons-whatsapp', title: 'Rejoindre le groupe', url: 'chat.whatsapp.com/abc123' }],
+    }])).toThrow()
+  })
 })
 
 describe('videoUrl', () => {
@@ -67,15 +99,29 @@ describe('videoUrl', () => {
     expect(videoUrl(buildVideo({ kind: 'youtube', id: 'abc123' }))).toBe('https://www.youtube.com/watch?v=abc123')
   })
 
+  it('builds a YouTube Shorts URL', () => {
+    expect(videoUrl(buildVideo({ kind: 'youtube-short', id: 'abc123' }))).toBe('https://www.youtube.com/shorts/abc123')
+  })
+
   it('builds an Instagram reel URL', () => {
     expect(videoUrl(buildVideo({ kind: 'instagram', id: 'xyz789' }))).toBe('https://www.instagram.com/reel/xyz789/')
+  })
+
+  it('prefers the direct link over the URL built from kind and id', () => {
+    const video = buildVideo({ kind: 'youtube-short', id: 'abc123', url: 'https://www.perdu.com/' })
+    expect(videoUrl(video)).toBe('https://www.perdu.com/')
   })
 })
 
 describe('videoProviderLabel', () => {
   it('labels each provider', () => {
     expect(videoProviderLabel(buildVideo({ kind: 'youtube' }))).toBe('YouTube')
+    expect(videoProviderLabel(buildVideo({ kind: 'youtube-short' }))).toBe('YouTube')
     expect(videoProviderLabel(buildVideo({ kind: 'instagram' }))).toBe('Instagram')
+  })
+
+  it('names the host of a direct link', () => {
+    expect(videoProviderLabel(buildVideo({ kind: 'youtube-short', url: 'https://www.perdu.com/' }))).toBe('www.perdu.com')
   })
 })
 

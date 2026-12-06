@@ -43,7 +43,7 @@
     title="Les presque 24h du jeu 2026"
     description="L'équipage a mijoté un plan qui a abouti en Novembre..."
     icon="i-lucide-skull"
-    to="/presque"
+    to="/presque/2026"
   >
     <div class="relative">
       <img :src="resolveImage('presque/affiche_presque_no_sponsor.jpeg')" class="max-h-100 w-auto opacity-80">
