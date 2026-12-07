@@ -50,7 +50,7 @@ const interviews = loadPresquePress()
       </div>
     </section>
 
-    <UButton id="partenaires" to="/presque/partenaires" icon="i-lucide-hand-heart" color="secondary" variant="outline" class="mt-8">
+    <UButton id="partenaires" to="/presque/archives/2026/partenaires" icon="i-lucide-hand-heart" color="secondary" variant="outline" class="mt-8">
       Voir les partenaires de l'évènement.
     </UButton>
   </div>

@@ -1,95 +1,57 @@
 <script setup lang="ts">
-
-const VENUE_NAME = 'Cité des étudiants, Clos-Brochet 10'
-const VENUE_CITY = '2000 Neuchâtel'
-const COORDINATES = '2562125.81,1205165.67'
-
-
-const mapShown = ref(false)
-function toggleMap() {
-  mapShown.value = !mapShown.value
-}
+const interviews = loadPresquePress()
 </script>
 
 <template>
   <div class="min-h-[80vh] flex flex-col items-center p-3 max-w-3xl mx-auto">
     <h1 class="text-4xl font-bold text-primary p-3 text-center">
-      Les Presque 24h du Jeu 2026
+      Les Presques 24h du Jeu 2026
     </h1>
 
     <p class="text-xl text-neutral p-3 text-center">
-      Presque 24h de jeux de sociétés et de rôles. Viendez tous et invitez vos ami.e.s. Si vous n'avez pas d'amis, rejoignez nous et vous devriez en avoir quelques uns d'ici à la fin de l'évènement.
+      L'édition 2026 est terminée et nous avons été très heureux et heureuses de pouvoir vous la proposer.
+      Si vous avez fait partie de nos visiteur.euses, vous avez tous nos remerciements, et nous espérons
+      sincèrement que nous aurons l'occasion de vous revoir prochainement.
+    </p>
+
+
+    <p class="text-xl text-neutral p-3 text-center">
+      Si vous avez été bénévole, sachez que sans vous, cet événement n'aurait pas pu avoir lieu, et
+      n'aurait pas pu être ce qu'il est. Vous êtes les piliers sur lesquels reposent tout l'événement.
+      Son succès est le résultat de vos efforts, et nous ne vous remercierons jamais assez.
     </p>
 
     <p class="text-xl text-neutral p-3 text-center">
-      Le programme est en ligne ! Vous pouvez voir les différentes activités et vous inscrire à l'avance. Il sera possible de s'inscrire sur place le jour même, à condition que toutes les places ne soient pas prises.
+      Si vous n'avez été ni visiteur, ni bénévole, nous nous réjouissons de vous voir lors d'une prochaine édition.
     </p>
 
-    <UButton to="/presque/programme" icon="i-lucide-calendar-check-2" size="lg" class="mb-4">
-      Voir le programme et s'inscrire
-    </UButton>
-    <UButton to="/presque/nous-aider" icon="i-lucide-heart-handshake" size="lg" class="mb-4">
-      Devenir Bénévole
-    </UButton>
-    <p class="text-xl text-neutral p-3 text-center">
-      Il y aura des jeux de société et des jeux de rôle, du jeu de carte et des jeux sociaux. Des gens qui vous expliquent des règles et des gens qui servent à manger et à boire.
-    </p>
 
     <img :src="resolveImage('presque/affiche_presque_no_sponsor.jpeg')" alt="" class="max-h-100 w-auto rounded my-4">
 
-    <div class="grid md:grid-cols-2 gap-6 w-full mb-8">
-      <div class="flex flex-col items-center text-center">
-        <UIcon name="i-lucide-calendar-days" class="text-3xl text-primary mb-2" />
-        <div class="text-lg font-semibold">
-          Samedi 14 — Dimanche 15 Novembre 2026
-        </div>
-        <div class="text-neutral">
-          De 10h (samedi) à 18h (dimanche)
-        </div>
-      </div>
-
-      <div class="flex flex-col items-center text-center">
-        <UIcon name="i-lucide-map-pin-house" class="text-3xl text-primary mb-2" />
-        <div class="text-lg font-semibold">
-          {{ VENUE_NAME }}
-        </div>
-        <div class="text-neutral">
-          {{ VENUE_CITY }}
-        </div>
-        <UButton
-          color="secondary"
-          variant="outline"
-          size="sm"
-          icon="i-lucide-map"
-          class="mt-2"
-          @click="toggleMap"
-        >
-          {{ mapShown ? 'Masquer la carte' : 'Voir sur la carte' }}
-        </UButton>
-      </div>
-    </div>
-
-    <div v-if="mapShown" class="w-full mb-8">
-      <iframe
-        :src="`https://map.geo.admin.ch/#/embed?lang=fr&center=${COORDINATES}&z=10&topic=ech&layers=&bgLayer=ch.swisstopo.pixelkarte-grau&hideEmbedUI&crosshair=cross`"
-        style="border: 0; width: 100%; height: 300px; max-width: 100%; max-height: 100%;"
-        allow="geolocation"
-      />
-    </div>
-
-    <div class="w-full max-w-md">
-      <h2 class="text-2xl font-bold text-primary mb-3 text-center">
-        Vous voulez nous aider ? C'est gentil.
+    <section  v-if="interviews.length > 0" id="interviews" class="w-full max-w-2xl">
+      <h2 class="text-2xl font-bold text-primary flex items-center justify-center gap-2 mb-3">
+        <UIcon name="i-lucide-newspaper" />
+        Revue de presse
       </h2>
-      <UButton
-        to="/presque/nous-aider"
-        icon="i-lucide-heart-handshake"
-        color="secondary"
-        variant="outline"
-        class="mt-4 w-full justify-center"
-      >
-        Devenez bénévole
-      </UButton>
-    </div>
+
+      <p class="text-neutral text-center">
+        Durant les presque 24h, Innovation Time a fait quelques interviews que nous vous proposons de décourir ici.
+      </p>
+      <div class="text-xs mb-4 text-center">
+        Cliquer sur une vidéo ouvrira un nouvel onglet avec la vidéo.
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" >
+        <VideoLinkCard
+          v-for="video in interviews"
+          :key="`${video.kind}-${video.id}`"
+          :video="video"
+        />
+      </div>
+    </section>
+
+    <UButton id="partenaires" to="/presque/archives/2026/partenaires" icon="i-lucide-hand-heart" color="secondary" variant="outline" class="mt-8">
+      Voir les partenaires de l'évènement.
+    </UButton>
   </div>
 </template>
