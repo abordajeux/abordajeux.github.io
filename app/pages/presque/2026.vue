@@ -1,5 +1,14 @@
 <script setup lang="ts">
+import type { CreditVideo } from '~/utils/creditsLoader'
+
 const interviews = loadPresquePress()
+
+const closingVideo: CreditVideo = {
+  kind: 'instagram',
+  id: 'DgsTeVCuUPG',
+  title: 'Le Clap de fin des Presques 24h',
+  thumbnail: "presque/press/clap_fin.jpg"
+}
 </script>
 
 <template>
@@ -7,6 +16,10 @@ const interviews = loadPresquePress()
     <h1 class="text-4xl font-bold text-primary p-3 text-center">
       Les Presques 24h du Jeu 2026
     </h1>
+
+    <div class="w-60 my-4">
+      <VideoLinkCard :video="closingVideo" />
+    </div>
 
     <p class="text-xl text-neutral p-3 text-center">
       L'édition 2026 est terminée et nous avons été très heureux et heureuses de pouvoir vous la proposer.
